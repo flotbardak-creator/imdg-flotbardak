@@ -76,7 +76,7 @@ th{background:var(--card)}
 </head>
 <body>
 <header>
-  <h1 style="display:flex"><svg width="26" height="26" viewBox="0 0 100 100"><polygon points="50,2 98,50 50,98 2,50" fill="#f26b1d"/><text x="50" y="62" text-anchor="middle" font-size="34" font-weight="900" fill="#141414">!</text></svg><b>IMDG</b> Flotbardak<span class="lic" id="licBadge"></span></h1>
+  <h1 style="display:flex"><svg width="26" height="26" viewBox="0 0 100 100"><polygon points="50,2 98,50 50,98 2,50" fill="#f26b1d"/><text x="50" y="62" text-anchor="middle" font-size="34" font-weight="900" fill="#141414">!</text></svg><b>IMDG</b> Flotbardak<button class="lic" id="licBadge" data-buy="1" style="background:#f26b1d;color:#111;border:0;border-radius:8px;padding:6px 10px;font:700 13px system-ui;cursor:pointer;white-space:nowrap"></button></h1>
   <nav id="nav">
     <button data-t="search" class="on">Поиск UN</button>
     <button data-t="compat">Совместимость</button>
@@ -113,6 +113,7 @@ th{background:var(--card)}
 
 <section id="search" class="on">
   <h2>Поиск по UN-номеру или названию</h2>
+  <div id="trialBar" class="note" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">Пробная версия. <button class="btn" data-buy="1">Купить / ввести ключ</button></div>
   <input id="q" inputmode="search" placeholder="Например 1993, 3480 или PAINT" autocomplete="off">
   <div id="qres" class="list"></div>
   <details class="card"><summary><b>Добавить свой номер</b></summary>
@@ -459,7 +460,7 @@ async function checkKey(name,key){try{const m=/^FBIMDG-([A-Za-z0-9_-]{80,90})$/.
  const k=await crypto.subtle.importKey('jwk',PUBK,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
  return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64u(m[1]),new TextEncoder().encode('FBIMDG|'+normName(name)))}catch(e){return false}}
 const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-function setFull(on,name){FULL=on;LIC=name||null;const b=document.getElementById('licBadge');if(b)b.textContent=on?'Лицензия: '+name:'Пробная версия';document.dispatchEvent(new Event('licchange'))}
+function setFull(on,name){FULL=on;LIC=name||null;const b=document.getElementById('licBadge');if(b){b.textContent=on?'✓ '+name:'Полная версия';b.style.background=on?'#2e9b44':'#f26b1d';b.style.color=on?'#fff':'#111'}const tb=document.getElementById('trialBar');if(tb)tb.style.display=on?'none':'flex';document.dispatchEvent(new Event('licchange'))}
 function payOpen(why){document.getElementById('payWhy').textContent=why||'';document.getElementById('payPhone').textContent=PAY.phone;document.getElementById('payBank').textContent=PAY.bank;document.getElementById('payTg').textContent=PAY.tg;document.getElementById('pay').classList.add('on')}
 const lockBox=why=>`<div class="lock"><b>🔒 Доступно в полной версии</b><p class="m" style="margin:6px 0">${why}</p><button class="btn" data-buy="1">Полная версия — 200 ₽</button></div>`;
 document.addEventListener('click',e=>{if(e.target.closest('[data-buy]'))payOpen('')});
