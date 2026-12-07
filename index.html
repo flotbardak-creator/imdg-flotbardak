@@ -99,7 +99,7 @@ th{background:var(--card)}
   </ul>
   <h3>Как купить</h3>
   <ol>
-    <li>Переведи <b>200 ₽</b> по СБП: <b id="payPhone"></b> (<span id="payBank"></span>).</li>
+    <li>Переведи <b>200 ₽</b> на карту: <b id="payPhone" style="user-select:all;white-space:nowrap"></b> (<span id="payBank"></span>). <button type="button" class="ghost" id="payCopy" style="padding:2px 10px;font-size:.85em">Копировать</button></li>
     <li>Напиши в Telegram <b id="payTg"></b>: имя или ник, на который оформить ключ.</li>
     <li>Получишь ключ — введи ниже.</li>
   </ol>
@@ -454,7 +454,7 @@ th{background:var(--card)}
 <script>
 {
 /* ===== Лицензия ===== */
-const PAY={phone:'+7 906 177-71-39',bank:'Озон Банк',tg:'@dronovf'}; /* ← ЗАМЕНИ на свои данные */
+const PAY={phone:'2204 3206 4020 7652',bank:'Озон Банк',tg:'@dronovf'}; /* ← ЗАМЕНИ на свои данные */
 const PUBK={"kty":"EC","x":"KqXWLlJY3gopor99JWg7mPCwRkYxNKB2oWc9RR2_Wn4","y":"TPwHDqy4-way__oabpj_KjhxCAL0dQf36PAWsD3LQsk","crv":"P-256"};
 let FULL=false,LIC=null;
 const normName=n=>String(n||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -491,6 +491,7 @@ async function checkKey(name,key){try{const m=/^FBIMDG-([A-Za-z0-9_-]{80,90})$/.
 const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 function setFull(on,name){FULL=on;LIC=name||null;const b=document.getElementById('licBadge');if(b){b.textContent=on?'✓ '+name:'Полная версия';b.style.background=on?'#2e9b44':'#f26b1d';b.style.color=on?'#fff':'#111'}const tb=document.getElementById('trialBar');if(tb)tb.style.display=on?'none':'flex';document.dispatchEvent(new Event('licchange'))}
 function payOpen(why){document.getElementById('payWhy').textContent=why||'';document.getElementById('payPhone').textContent=PAY.phone;document.getElementById('payBank').textContent=PAY.bank;document.getElementById('payTg').textContent=PAY.tg;document.getElementById('pay').classList.add('on')}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='payCopy'){const t=PAY.phone.replace(/\s/g,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='Скопировано'},()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('payPhone'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);document.execCommand('copy');e.target.textContent='Скопировано'});setTimeout(()=>e.target.textContent='Копировать',2000)}});
 const lockBox=why=>`<div class="lock"><b>🔒 Доступно в полной версии</b><p class="m" style="margin:6px 0">${why}</p><button class="btn" data-buy="1">Полная версия — 200 ₽</button></div>`;
 document.addEventListener('click',e=>{if(e.target.closest('[data-buy]'))payOpen('')});
 document.getElementById('payClose').onclick=()=>document.getElementById('pay').classList.remove('on');
