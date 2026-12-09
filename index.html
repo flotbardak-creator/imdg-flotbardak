@@ -5139,6 +5139,7 @@ const segBtns=(id,pre)=>{document.getElementById(id).innerHTML=Object.keys(EMS).
 segBtns('eF','F');segBtns('eS','S');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ems]');if(!b)return;e.stopPropagation();show('ems');eQ.value=b.dataset.ems;showEms(b.dataset.ems);window.scrollTo(0,0)},true);
 
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 {const N=[['1.1','1.1–1.3'],['1.4','1.4'],['1.5','1.5'],['1.6','1.6'],['2.1','2.1'],['2.2','2.2'],['2.3','2.3'],['3','3'],['4.1','4.1'],['4.2','4.2'],['4.3','4.3'],['5.1','5.1'],['5.2','5.2'],['6.1','6.1'],['6.2','6.2'],['7-II','7'],['7E','7E'],['8','8'],['9','9'],['MP','Загрязнитель моря'],['HOT','Повышенная t°']];document.querySelector('#hazT tbody').innerHTML=N.map(([k,n])=>`<tr><td>${placard(k,48)}<br><b>${n}</b></td><td>${HAZ[k][0].join('; ')}</td><td>${HAZ[k][1]||'—'}</td></tr>`).join('')}
 let t0='search';try{t0=localStorage.getItem('imdgTab')||'search'}catch(e){}
